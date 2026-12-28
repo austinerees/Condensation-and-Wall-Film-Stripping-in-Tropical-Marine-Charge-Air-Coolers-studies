@@ -1,0 +1,19 @@
+# Licensing Terms — Marine Charge-Air Cooler Condensation CFD Repository
+
+This Zenodo deposition uses a dual-license structure consistent with open scientific publishing in *Thermal Science and Applications (TSA)* (Scilight Press):
+
+## 1. Datasets, Figures, Documentation & ANSYS Workbench Archives — CC BY 4.0
+All simulation datasets (`.csv`, `.json`, `.parquet`), literature review matrices (`.xlsx`), publication figures (`.png`, `.pdf`), documentation (`.md`), and ANSYS Workbench 2025 R2 project archives (`.wbpz`) are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## 2. Source Code & Automation Scripts — MIT License
+Copyright (c) 2026 [Lead Author Name]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Python scripts, OpenCASCADE/Gmsh geometry generators, PyFluent meshing/solver templates, and post-processing software in this deposition (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Third-Party Data Notice
+Processed hourly meteorological summaries (`era5_bonny_*`) are derived from Copernicus Climate Change Service (C3S) ECMWF ERA5 reanalysis data (Hersbach et al., 2020, https://doi.org/10.1002/qj.3803), generated using Copernicus Climate Change Service information [2016–2019]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.

@@ -1,0 +1,70 @@
+# encoding: utf-8
+import traceback
+log_f = open(r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\01_CAC_Baseline_Plain_6Row.wb.log", "w")
+def log(m):
+    log_f.write(str(m) + "\n")
+    log_f.flush()
+try:
+    log("=== Workbench 2025 R2 Project Packaging Started ===")
+    sys_g1 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    sys_g1.DisplayText = "CAC_Baseline_Plain_SteadyEWF_CAD"
+    sys_g1.GetContainer(ComponentName="Geometry").SetFile(FilePath=r"C:\Users\User\Desktop\thermal science research\03_geometry\gate3_tests\gate3_01_plain\assembly_unfrag.step")
+    log("[OK] Geometry attached: CAC_Baseline_Plain_SteadyEWF_CAD")
+    sys_f1 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+    sys_f1.DisplayText = "CAC_Baseline_Plain_SteadyEWF_Fluent"
+    setup_1 = sys_f1.GetContainer(ComponentName="Setup")
+    sol_1 = sys_f1.GetContainer(ComponentName="Solution")
+    setup_1.Import(FilePath=r"C:\Users\User\Desktop\thermal science research\06_verification\sol_gci_medium.cas.h5", FileType="Case")
+    log("[OK] setup.Import(Case): CAC_Baseline_Plain_SteadyEWF")
+    try:
+        Fluent.ImportFinalData(Container=sol_1, FilePath=r"C:\Users\User\Desktop\thermal science research\06_verification\sol_gci_medium.dat.h5")
+        log("[OK] Fluent.ImportFinalData: CAC_Baseline_Plain_SteadyEWF")
+    except Exception as ex_d1:
+        log("[INFO] Fluent.ImportFinalData fallback: " + str(ex_d1))
+        try:
+            sol_1.ImportInitialData(FilePath=r"C:\Users\User\Desktop\thermal science research\06_verification\sol_gci_medium.dat.h5")
+            log("[OK] sol.ImportInitialData: CAC_Baseline_Plain_SteadyEWF")
+        except Exception as ex_d2:
+            log("[WARN] Data import skipped: " + str(ex_d2))
+    try:
+        sys_r1 = GetTemplate(TemplateName="Results").CreateSystem(Position="Right", RelativeTo=sys_f1)
+        sys_r1.DisplayText = "CAC_Baseline_Plain_SteadyEWF_Results"
+        sol_comp_1 = sys_f1.GetComponent(Name="Solution")
+        res_comp_1 = sys_r1.GetComponent(Name="Results")
+        sol_comp_1.TransferData(TargetComponent=res_comp_1)
+        log("[OK] Linked Results (CFD-Post): CAC_Baseline_Plain_SteadyEWF")
+    except Exception as ex_r:
+        log("[WARN] Results link skipped: " + str(ex_r))
+    sys_f2 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+    sys_f2.DisplayText = "CAC_Baseline_Plain_Transient_EWF_DPM_Fluent"
+    setup_2 = sys_f2.GetContainer(ComponentName="Setup")
+    sol_2 = sys_f2.GetContainer(ComponentName="Solution")
+    setup_2.Import(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_02.cas.h5", FileType="Case")
+    log("[OK] setup.Import(Case): CAC_Baseline_Plain_Transient_EWF_DPM")
+    try:
+        Fluent.ImportFinalData(Container=sol_2, FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_02.dat.h5")
+        log("[OK] Fluent.ImportFinalData: CAC_Baseline_Plain_Transient_EWF_DPM")
+    except Exception as ex_d1:
+        log("[INFO] Fluent.ImportFinalData fallback: " + str(ex_d1))
+        try:
+            sol_2.ImportInitialData(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_02.dat.h5")
+            log("[OK] sol.ImportInitialData: CAC_Baseline_Plain_Transient_EWF_DPM")
+        except Exception as ex_d2:
+            log("[WARN] Data import skipped: " + str(ex_d2))
+    try:
+        sys_r2 = GetTemplate(TemplateName="Results").CreateSystem(Position="Right", RelativeTo=sys_f2)
+        sys_r2.DisplayText = "CAC_Baseline_Plain_Transient_EWF_DPM_Results"
+        sol_comp_2 = sys_f2.GetComponent(Name="Solution")
+        res_comp_2 = sys_r2.GetComponent(Name="Results")
+        sol_comp_2.TransferData(TargetComponent=res_comp_2)
+        log("[OK] Linked Results (CFD-Post): CAC_Baseline_Plain_Transient_EWF_DPM")
+    except Exception as ex_r:
+        log("[WARN] Results link skipped: " + str(ex_r))
+    Save(FilePath=r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\01_CAC_Baseline_Plain_6Row.wbpj", Overwrite=True)
+    log("[OK] Saved project: C:\Users\User\Desktop\thermal science research\05_solver\workbench\01_CAC_Baseline_Plain_6Row.wbpj")
+    Archive(FilePath=r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\01_CAC_Baseline_Plain_6Row.wbpz", IncludeExternalImportedFiles=True)
+    log("[OK] Archived project: C:\Users\User\Desktop\thermal science research\05_solver\workbench\01_CAC_Baseline_Plain_6Row.wbpz")
+except Exception:
+    log("FATAL:\n" + traceback.format_exc())
+finally:
+    log_f.close()

@@ -1,0 +1,63 @@
+# Strict whitelist .gitignore — track ONLY ANSYS case/Workbench/CFD-Post files,
+# production Python code, and reproduction documentation on GitHub.
+*
+!*/
+
+# --- Root documentation & environment ---
+!/README.md
+!/LICENSE.txt
+!/.gitignore
+!/requirements.txt
+
+# --- Clean Production Python Code ---
+!02_case_definition/download_era5_10yr.py
+!02_case_definition/analyze_era5_bonny.py
+!03_geometry/generate_cac_geometry.py
+!04_mesh/mesh_cac.py
+!05_solver/templates/cac_solver.py
+!05_solver/workbench/pack_wb_project.py
+!05_solver/workbench/package_all_showcase_wb.py
+!05_solver/workbench/repack_wb02_combined.py
+!06_verification/gci_calc.py
+!06_verification/run_gci_study.py
+!validation/correlations.py
+!validation/run_validation_suite.py
+!07_doe/design_matrix.py
+!07_doe/run_doe_campaign.py
+!08_postprocessing/cacpost/*.py
+!08_postprocessing/tests/test_psych_and_reduction.py
+!08_postprocessing/extract_3d_field_and_rowwise.py
+!08_postprocessing/export_fin_surface_tw_csvs.py
+!08_postprocessing/stage13_revision_metrics.py
+!08_postprocessing/build_cfdpost_animations.py
+!08_postprocessing/build_verification_log.py
+!09_design_rules/build_surrogates_and_rules.py
+!10_figures/automate_cfdpost_publication_suite.py
+!10_figures/render_3d_depth_ansys.py
+!10_figures/build_v2_clean_figures.py
+
+# --- Production ANSYS Fluent 2025 R2 Case Files (.cas.h5) ---
+!06_verification/gci_coarse.cas.h5
+!06_verification/gci_medium.cas.h5
+!06_verification/gci_fine.cas.h5
+!validation/results/val_plain4_dry_u2p0.cas.h5
+!validation/results/val_plain4_wet_u2p0.cas.h5
+!validation/results/val_louver3_wet_u2p0.cas.h5
+!07_doe/results/T2_02.cas.h5
+!07_doe/results/T2_06.cas.h5
+!07_doe/results/T2_10.cas.h5
+!07_doe/results/T2_13.cas.h5
+!07_doe/results/T2_14.cas.h5
+!07_doe/results/T2_15.cas.h5
+
+# --- ANSYS Workbench Journals (.wbjn) & Persistent CFD-Post States (.cst) ---
+!05_solver/workbench/Generate_All_Figures_and_Visualizations.wbjn
+!05_solver/workbench/01_CAC_Baseline_Plain_6Row.wbjn
+!05_solver/workbench/02_CAC_Fin_Geometry_Comparison.wbjn
+!05_solver/workbench/03_CAC_Drainage_3FinPitch.wbjn
+!05_solver/workbench/04_CAC_Validation_Benchmarks.wbjn
+!05_solver/workbench/postprocessing_states/*.cst
+
+# --- Never track caches or Workbench _files directories ---
+__pycache__/
+*_files/

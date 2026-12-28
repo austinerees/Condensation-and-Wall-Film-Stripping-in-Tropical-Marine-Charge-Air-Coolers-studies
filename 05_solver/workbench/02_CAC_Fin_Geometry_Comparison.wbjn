@@ -1,0 +1,68 @@
+# encoding: utf-8
+import traceback
+log_f = open(r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\02_CAC_Fin_Geometry_Comparison.wb.log", "w")
+def log(m):
+    log_f.write(str(m) + "\n")
+    log_f.flush()
+try:
+    log("=== Fresh Workbench 2025 R2 Multi-Geometry Packaging Started ===")
+    sol_comps = []
+    sys_g1 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    sys_g1.DisplayText = "Plain_6Row_CAD"
+    sys_g1.GetContainer(ComponentName="Geometry").SetFile(FilePath=r"C:\Users\User\Desktop\thermal science research\03_geometry\gate3_tests\gate3_01_plain\assembly_unfrag.step")
+    sys_f1 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+    sys_f1.DisplayText = "Plain_6Row_Fluent"
+    setup_1 = sys_f1.GetContainer(ComponentName="Setup")
+    sol_1 = sys_f1.GetContainer(ComponentName="Solution")
+    setup_1.Import(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_02.cas.h5", FileType="Case")
+    Fluent.ImportFinalData(Container=sol_1, FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_02.dat.h5")
+    sys_r1 = GetTemplate(TemplateName="Results").CreateSystem(Position="Right", RelativeTo=sys_f1)
+    sys_r1.DisplayText = "Plain_6Row_Results"
+    sc_1 = sys_f1.GetComponent(Name="Solution")
+    sc_1.TransferData(TargetComponent=sys_r1.GetComponent(Name="Results"))
+    sol_comps.append(sc_1)
+    log("[OK] Packaged Plain_6Row (CAD + Fluent + Results)")
+    sys_g2 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    sys_g2.DisplayText = "Wavy_6Row_CAD"
+    sys_g2.GetContainer(ComponentName="Geometry").SetFile(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\cad\G02_wavy_Nr6_Fp2p5\assembly_unfrag.step")
+    sys_f2 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+    sys_f2.DisplayText = "Wavy_6Row_Fluent"
+    setup_2 = sys_f2.GetContainer(ComponentName="Setup")
+    sol_2 = sys_f2.GetContainer(ComponentName="Solution")
+    setup_2.Import(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_06.cas.h5", FileType="Case")
+    Fluent.ImportFinalData(Container=sol_2, FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_06.dat.h5")
+    sys_r2 = GetTemplate(TemplateName="Results").CreateSystem(Position="Right", RelativeTo=sys_f2)
+    sys_r2.DisplayText = "Wavy_6Row_Results"
+    sc_2 = sys_f2.GetComponent(Name="Solution")
+    sc_2.TransferData(TargetComponent=sys_r2.GetComponent(Name="Results"))
+    sol_comps.append(sc_2)
+    log("[OK] Packaged Wavy_6Row (CAD + Fluent + Results)")
+    sys_g3 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    sys_g3.DisplayText = "Louvered_6Row_CAD"
+    sys_g3.GetContainer(ComponentName="Geometry").SetFile(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\cad\G03_louvered_Nr6_Fp2p5\assembly_unfrag.step")
+    sys_f3 = GetTemplate(TemplateName="FLUENT").CreateSystem()
+    sys_f3.DisplayText = "Louvered_6Row_Fluent"
+    setup_3 = sys_f3.GetContainer(ComponentName="Setup")
+    sol_3 = sys_f3.GetContainer(ComponentName="Solution")
+    setup_3.Import(FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_10.cas.h5", FileType="Case")
+    Fluent.ImportFinalData(Container=sol_3, FilePath=r"C:\Users\User\Desktop\thermal science research\07_doe\results\T2_10.dat.h5")
+    sys_r3 = GetTemplate(TemplateName="Results").CreateSystem(Position="Right", RelativeTo=sys_f3)
+    sys_r3.DisplayText = "Louvered_6Row_Results"
+    sc_3 = sys_f3.GetComponent(Name="Solution")
+    sc_3.TransferData(TargetComponent=sys_r3.GetComponent(Name="Results"))
+    sol_comps.append(sc_3)
+    log("[OK] Packaged Louvered_6Row (CAD + Fluent + Results)")
+    sys_comb = GetTemplate(TemplateName="Results").CreateSystem(Position="Below", RelativeTo=sys_r3)
+    sys_comb.DisplayText = "AllGeometries_PublicationFigures"
+    comb_res = sys_comb.GetComponent(Name="Results")
+    for sc in sol_comps:
+        sc.TransferData(TargetComponent=comb_res)
+    log("[OK] Linked all 3 Fluent Solutions into AllGeometries_PublicationFigures combined Results cell")
+    Save(FilePath=r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\02_CAC_Fin_Geometry_Comparison.wbpj", Overwrite=True)
+    log("[OK] Saved C:\Users\User\Desktop\thermal science research\05_solver\workbench\02_CAC_Fin_Geometry_Comparison.wbpj")
+    Archive(FilePath=r"C:\Users\User\Desktop\thermal science research\05_solver\workbench\02_CAC_Fin_Geometry_Comparison.wbpz", IncludeExternalImportedFiles=True)
+    log("[OK] Archived C:\Users\User\Desktop\thermal science research\05_solver\workbench\02_CAC_Fin_Geometry_Comparison.wbpz")
+except Exception:
+    log("FATAL:\n" + traceback.format_exc())
+finally:
+    log_f.close()

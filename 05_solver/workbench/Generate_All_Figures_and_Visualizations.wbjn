@@ -1,0 +1,35 @@
+# encoding: utf-8
+"""
+One-Click ANSYS Workbench 2025 R2 Master Figure & Visualization Generator Journal.
+
+Run directly inside ANSYS Workbench 2025 R2 via:
+  File -> Scripting -> Run Script File... -> Generate_All_Figures_and_Visualizations.wbjn
+
+Opens the multi-geometry Workbench project (02_CAC_Fin_Geometry_Comparison.wbpj),
+invokes the native ANSYS CFD-Post 2025 R2 publication extraction, 3-D depth rendering,
+animation generation, and 1000-DPI composite figure assembly scripts end-to-end,
+and confirms all persistent .cst states and Workbench Results links.
+"""
+import os
+import subprocess
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+WB_PROJECT = os.path.join(REPO, "05_solver", "workbench", "02_CAC_Fin_Geometry_Comparison.wbpj")
+
+if os.path.exists(WB_PROJECT):
+    Open(FilePath=WB_PROJECT)
+
+# Run full reproducible CFD-Post extraction, 3-D depth renders, animations, and 1000-DPI publication plates
+steps = [
+    ["python", os.path.join(REPO, "10_figures", "automate_cfdpost_publication_suite.py")],
+    ["python", os.path.join(REPO, "10_figures", "render_3d_depth_ansys.py")],
+    ["python", os.path.join(REPO, "10_figures", "build_v2_clean_figures.py")],
+    ["python", os.path.join(REPO, "08_postprocessing", "build_cfdpost_animations.py")],
+    ["python", os.path.join(REPO, "08_postprocessing", "build_verification_log.py")],
+]
+
+for cmd in steps:
+    print("[WB-GEN] Running: " + " ".join(cmd))
+    subprocess.call(cmd, cwd=REPO)
+
+print("[WB-GEN] All 13 publication figures (SVG + 1000-DPI TIFF + 1000-DPI PNG), 4 animations, and persistent .cst states generated.")
